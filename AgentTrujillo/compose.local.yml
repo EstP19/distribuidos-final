@@ -1,0 +1,70 @@
+name: creciendo-demo-local
+
+x-runtime: &runtime
+  image: creciendo-demo-local:runtime
+  build:
+    context: .
+  command: ["node", "scripts/compose-local-start.mjs"]
+  init: true
+  restart: unless-stopped
+  volumes:
+    - ./scripts/compose-local-start.mjs:/app/scripts/compose-local-start.mjs:ro
+  environment: &runtime-env
+    APP_ENV: development
+    TEST: "1"
+    CRECIENDO_LOCAL_DEMO: "1"
+    EVE_INTERNAL_CHANNEL_MODE: disabled
+    GOOGLE_GENERATIVE_AI_API_KEY: local-test-placeholder-google-key
+    CRECIENDO_SUPABASE_PROJECT: "${CRECIENDO_SUPABASE_PROJECT:?start local Supabase}"
+    SUPABASE_URL: "http://127.0.0.1:54321"
+    SUPABASE_PUBLISHABLE_KEY: "${SUPABASE_PUBLISHABLE_KEY:?start local Supabase}"
+    SUPABASE_SERVICE_ROLE_KEY: "${SUPABASE_SERVICE_ROLE_KEY:?start local Supabase}"
+    CHILD_CONTEXT_SIGNING_KEY: "${CHILD_CONTEXT_SIGNING_KEY:?start with the local launcher}"
+    CHILD_CONTEXT_SIGNING_KID: temporal-local
+    CRECIENDO_COMPOSE_KEY: "${CRECIENDO_COMPOSE_KEY:?start with the local launcher}"
+  healthcheck:
+    test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/eve/v1/health').then(r => { if (!r.ok) process.exitCode=1 }).catch(() => { process.exitCode=1 })"]
+    interval: 5s
+    timeout: 3s
+    retries: 8
+  networks: [demo, supabase]
+
+services:
+  api-primary:
+    <<: *runtime
+    environment:
+      <<: *runtime-env
+      CRECIENDO_COMPOSE_ROLE: api
+    ports: ["127.0.0.1:3000:3000"]
+  api-backup:
+    <<: *runtime
+    environment:
+      <<: *runtime-env
+      CRECIENDO_COMPOSE_ROLE: api
+    ports: ["127.0.0.1:3001:3000"]
+  agent-primary:
+    <<: *runtime
+    environment:
+      <<: *runtime-env
+      CRECIENDO_COMPOSE_ROLE: agent
+    volumes:
+      - ./scripts/compose-local-start.mjs:/app/scripts/compose-local-start.mjs:ro
+      - agent-primary-state:/app/.eve/.workflow-data
+  agent-backup:
+    <<: *runtime
+    environment:
+      <<: *runtime-env
+      CRECIENDO_COMPOSE_ROLE: agent
+    volumes:
+      - ./scripts/compose-local-start.mjs:/app/scripts/compose-local-start.mjs:ro
+      - agent-backup-state:/app/.eve/.workflow-data
+
+networks:
+  demo: {}
+  supabase:
+    external: true
+    name: "${CRECIENDO_SUPABASE_NETWORK:?start local Supabase}"
+
+volumes:
+  agent-primary-state: {}
+  agent-backup-state: {}

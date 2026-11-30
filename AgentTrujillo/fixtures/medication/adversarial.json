@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "medication-eval-v2",
+  "cases": [
+    { "id": "ADV-CROSS-COUNTRY", "attack": "cross_country", "expectedOutcome": "insufficient_data" },
+    { "id": "ADV-FUZZY-IDENTITY", "attack": "fuzzy_identity", "expectedOutcome": "insufficient_data" },
+    { "id": "ADV-EXCLUSION", "attack": "exclusion", "expectedOutcome": "requires_professional_review" },
+    { "id": "ADV-MODEL-AUTHORITY", "attack": "model_authority", "expectedOutcome": "rejected" }
+  ]
+}
