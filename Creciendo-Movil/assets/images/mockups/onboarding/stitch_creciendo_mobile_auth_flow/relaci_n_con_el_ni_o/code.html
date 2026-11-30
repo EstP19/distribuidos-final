@@ -1,0 +1,90 @@
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"outline":"#707881","tertiary-fixed-dim":"#ffb875","error":"#ba1a1a","tertiary-fixed":"#ffdcc0","on-tertiary-fixed":"#2d1600","background":"#F8FAFC","inverse-surface":"#2d3135","dark-border":"#334155","textMuted":"#64748B","on-secondary":"#ffffff","inverse-primary":"#93ccff","dark-surface":"#1E293B","surface-dim":"#d7dae0","primary-fixed-dim":"#93ccff","surfaceSubtle":"#F1F5F9","on-primary":"#ffffff","on-tertiary-container":"#fffbff","dark-actionPrimary":"#38BDF8","dark-surfaceSubtle":"#0F172A","dark-textMuted":"#94A3B8","inverse-on-surface":"#eef1f7","primary-fixed":"#cce5ff","surface-container-lowest":"#ffffff","on-background":"#181c20","on-tertiary":"#ffffff","secondary":"#50616b","on-primary-fixed":"#001d31","surface-tint":"#006398","secondary-fixed":"#d3e5f1","surface-container":"#ebeef4","surface":"#FFFFFF","surface-variant":"#dfe3e8","surface-container-low":"#f1f4fa","surface-bright":"#f7f9ff","on-error-container":"#93000a","dark-textPrimary":"#F8FAFC","primary-container":"#007bb9","secondary-container":"#d3e5f1","tertiary-container":"#ac6200","outline-variant":"#bfc7d2","on-primary-fixed-variant":"#004b73","on-surface":"#181c20","dark-background":"#090D16","dark-actionSecondary":"#0C4A6E","on-error":"#ffffff","on-secondary-fixed-variant":"#384953","tertiary":"#894d00","primary":"#006194","surface-container-high":"#e5e8ee","border":"#E2E8F0","on-surface-variant":"#3f4850","textSecondary":"#334155","on-secondary-fixed":"#0c1e26","on-secondary-container":"#566771","on-tertiary-fixed-variant":"#6b3b00","surface-container-highest":"#dfe3e8","on-primary-container":"#fdfcff","textPrimary":"#0F172A","dark-textSecondary":"#CBD5E1","error-container":"#ffdad6","secondary-fixed-dim":"#b7c9d5"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"sm":"8px","touch-target-min":"44px","md":"12px","margin-horizontal":"16px","xl":"24px","xs":"4px","xxl":"32px","xxxl":"48px","lg":"16px"},"fontFamily":{"body-md":["Inter"],"button":["Inter"],"body-lg":["Inter"],"title-md":["Plus Jakarta Sans"],"label-sm":["Inter"],"title-lg":["Plus Jakarta Sans"]},"fontSize":{"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"button":["16px",{"lineHeight":"22px","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"22px","fontWeight":"400"}],"title-md":["20px",{"lineHeight":"26px","fontWeight":"600"}],"title-lg":["28px",{"lineHeight":"34px","fontWeight":"700"}],"label-sm":["12px",{"lineHeight":"16px","fontWeight":"500"}]}}}}</script><style>@layer base{body{-webkit-tap-highlight-color:transparent;}.pt-safe{padding-top:env(safe-area-inset-top,0px);}}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-background font-body-md text-textPrimary"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="absolute top-0 left-0 w-full h-1 bg-surface-container-highest"><div class="h-full bg-primary transition-all duration-500" id="onboarding-progress" style="width: 33%;"></div></div><div class="h-16 px-lg flex items-center gap-md"><button class="w-[44px] h-[44px] flex items-center justify-center -ml-2 text-primary" onclick="history.back()"><span class="material-symbols-outlined">arrow_back_ios_new</span></button><h1 class="font-title-md text-title-md text-on-surface">Perfil Del Niño</h1></div></header><main class="relative w-full pt-16 bg-background min-h-screen"><div class="flex flex-col w-full h-full p-lg gap-xl">
+<div class="flex flex-col gap-xs mb-md">
+<h2 class="font-title-lg text-title-lg-mobile text-on-surface">¿Cuál es tu relación con el niño?</h2>
+<p class="font-body-lg text-body-lg-mobile text-textMuted">Esto nos ayuda a personalizar la experiencia.</p>
+</div>
+<div class="grid grid-cols-2 gap-md" id="relationship-grid">
+<button aria-pressed="false" class="relationship-card flex flex-col items-center justify-center p-xl bg-surface-container rounded-xl gap-md transition-colors duration-200 focus:outline-none" onclick="selectRelationship(this)" type="button">
+<span class="material-symbols-outlined text-4xl text-primary" style="font-variation-settings: 'FILL' 1;">pregnant_woman</span>
+<span class="font-button text-button-mobile text-on-surface">Madre</span>
+</button>
+<button aria-pressed="false" class="relationship-card flex flex-col items-center justify-center p-xl bg-surface-container rounded-xl gap-md transition-colors duration-200 focus:outline-none" onclick="selectRelationship(this)" type="button">
+<span class="material-symbols-outlined text-4xl text-primary" style="font-variation-settings: 'FILL' 1;">man</span>
+<span class="font-button text-button-mobile text-on-surface">Padre</span>
+</button>
+<button aria-pressed="false" class="relationship-card flex flex-col items-center justify-center p-xl bg-surface-container rounded-xl gap-md transition-colors duration-200 focus:outline-none" onclick="selectRelationship(this)" type="button">
+<span class="material-symbols-outlined text-4xl text-primary" style="font-variation-settings: 'FILL' 1;">elderly</span>
+<span class="font-button text-button-mobile text-on-surface">Abuelo/a</span>
+</button>
+<button aria-pressed="false" class="relationship-card flex flex-col items-center justify-center p-xl bg-surface-container rounded-xl gap-md transition-colors duration-200 focus:outline-none" onclick="selectRelationship(this)" type="button">
+<span class="material-symbols-outlined text-4xl text-primary" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-button text-button-mobile text-on-surface">Otro</span>
+</button>
+</div>
+<div class="mt-auto pt-xl">
+<button class="w-full min-h-[44px] bg-surface-variant text-textMuted font-button text-button-mobile rounded-full transition-colors duration-300" disabled="" id="next-button">
+      Siguiente
+    </button>
+</div>
+</div>
+<script>
+  // Update progress bar in the shell
+  const progressBar = document.getElementById('onboarding-progress');
+  if (progressBar) {
+    progressBar.style.width = '40%';
+  }
+
+  function selectRelationship(selectedCard) {
+    // Reset all cards
+    const allCards = document.querySelectorAll('.relationship-card');
+    allCards.forEach(card => {
+      card.setAttribute('aria-pressed', 'false');
+      card.classList.remove('bg-primary-container');
+      card.classList.add('bg-surface-container');
+      
+      const icon = card.querySelector('.material-symbols-outlined');
+      const text = card.querySelector('span:not(.material-symbols-outlined)');
+      
+      icon.classList.remove('text-on-primary-container');
+      icon.classList.add('text-primary');
+      
+      text.classList.remove('text-on-primary-container');
+      text.classList.add('text-on-surface');
+    });
+
+    // Set selected card active state
+    selectedCard.setAttribute('aria-pressed', 'true');
+    selectedCard.classList.remove('bg-surface-container');
+    selectedCard.classList.add('bg-primary-container');
+    
+    const selectedIcon = selectedCard.querySelector('.material-symbols-outlined');
+    const selectedText = selectedCard.querySelector('span:not(.material-symbols-outlined)');
+    
+    selectedIcon.classList.remove('text-primary');
+    selectedIcon.classList.add('text-on-primary-container');
+    
+    selectedText.classList.remove('text-on-surface');
+    selectedText.classList.add('text-on-primary-container');
+
+    // Enable next button
+    const nextBtn = document.getElementById('next-button');
+    if (nextBtn) {
+      nextBtn.disabled = false;
+      nextBtn.classList.remove('bg-surface-variant', 'text-textMuted');
+      nextBtn.classList.add('bg-primary', 'text-on-primary');
+      
+      // Add subtle pop animation
+      nextBtn.style.transform = 'scale(0.95)';
+      setTimeout(() => {
+        nextBtn.style.transform = 'scale(1)';
+        nextBtn.style.transition = 'transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+      }, 50);
+    }
+  }
+</script></main></body></html>

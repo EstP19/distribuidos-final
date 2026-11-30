@@ -1,0 +1,112 @@
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"outline":"#707881","tertiary-fixed-dim":"#ffb875","error":"#ba1a1a","tertiary-fixed":"#ffdcc0","on-tertiary-fixed":"#2d1600","background":"#F8FAFC","inverse-surface":"#2d3135","dark-border":"#334155","textMuted":"#64748B","on-secondary":"#ffffff","inverse-primary":"#93ccff","dark-surface":"#1E293B","surface-dim":"#d7dae0","primary-fixed-dim":"#93ccff","surfaceSubtle":"#F1F5F9","on-primary":"#ffffff","on-tertiary-container":"#fffbff","dark-actionPrimary":"#38BDF8","dark-surfaceSubtle":"#0F172A","dark-textMuted":"#94A3B8","inverse-on-surface":"#eef1f7","primary-fixed":"#cce5ff","surface-container-lowest":"#ffffff","on-background":"#181c20","on-tertiary":"#ffffff","secondary":"#50616b","on-primary-fixed":"#001d31","surface-tint":"#006398","secondary-fixed":"#d3e5f1","surface-container":"#ebeef4","surface":"#FFFFFF","surface-variant":"#dfe3e8","surface-container-low":"#f1f4fa","surface-bright":"#f7f9ff","on-error-container":"#93000a","dark-textPrimary":"#F8FAFC","primary-container":"#007bb9","secondary-container":"#d3e5f1","tertiary-container":"#ac6200","outline-variant":"#bfc7d2","on-primary-fixed-variant":"#004b73","on-surface":"#181c20","dark-background":"#090D16","dark-actionSecondary":"#0C4A6E","on-error":"#ffffff","on-secondary-fixed-variant":"#384953","tertiary":"#894d00","primary":"#006194","surface-container-high":"#e5e8ee","border":"#E2E8F0","on-surface-variant":"#3f4850","textSecondary":"#334155","on-secondary-fixed":"#0c1e26","on-secondary-container":"#566771","on-tertiary-fixed-variant":"#6b3b00","surface-container-highest":"#dfe3e8","on-primary-container":"#fdfcff","textPrimary":"#0F172A","dark-textSecondary":"#CBD5E1","error-container":"#ffdad6","secondary-fixed-dim":"#b7c9d5"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"sm":"8px","touch-target-min":"44px","md":"12px","margin-horizontal":"16px","xl":"24px","xs":"4px","xxl":"32px","xxxl":"48px","lg":"16px"},"fontFamily":{"body-md":["Inter"],"button":["Inter"],"body-lg":["Inter"],"title-md":["Plus Jakarta Sans"],"label-sm":["Inter"],"title-lg":["Plus Jakarta Sans"]},"fontSize":{"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"button":["16px",{"lineHeight":"22px","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"22px","fontWeight":"400"}],"title-md":["20px",{"lineHeight":"26px","fontWeight":"600"}],"title-lg":["28px",{"lineHeight":"34px","fontWeight":"700"}],"label-sm":["12px",{"lineHeight":"16px","fontWeight":"500"}]}}}}</script><style>@layer base{body{-webkit-tap-highlight-color:transparent;}.pt-safe{padding-top:env(safe-area-inset-top,0px);}}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-background font-body-md text-textPrimary"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="absolute top-0 left-0 w-full h-1 bg-surface-container-highest"><div class="h-full bg-primary transition-all duration-500" id="onboarding-progress" style="width: 33%;"></div></div><div class="h-16 px-lg flex items-center gap-md"><button class="w-[44px] h-[44px] flex items-center justify-center -ml-2 text-primary" onclick="history.back()"><span class="material-symbols-outlined">arrow_back_ios_new</span></button><h1 class="font-title-md text-title-md text-on-surface">Perfil Del Niño</h1></div></header><main class="relative w-full pt-16 bg-background min-h-screen"><div class="flex flex-col w-full h-full px-lg py-xl gap-xl">
+<div class="flex flex-col gap-sm">
+<h2 class="font-title-lg text-title-lg text-textPrimary">Cuentanos un poco más sobre ti</h2>
+<p class="font-body-md text-body-md text-textMuted">Esta información nos ayuda a personalizar tu experiencia y brindarte recomendaciones más precisas.</p>
+</div>
+<div class="flex flex-col gap-md">
+<label class="font-label-sm text-label-sm text-textSecondary uppercase tracking-wider">Fecha de Nacimiento</label>
+<div class="relative bg-surface rounded-xl p-md shadow-sm border border-border flex items-center justify-between">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">calendar_today</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-textPrimary" id="dob-display">Selecciona una fecha</span>
+<span class="font-label-sm text-label-sm text-textMuted" id="age-display"></span>
+</div>
+</div>
+<input class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" id="dob-input" onchange="updateDOB(this)" type="date"/>
+</div>
+</div>
+<div class="flex flex-col gap-md">
+<label class="font-label-sm text-label-sm text-textSecondary uppercase tracking-wider">Sexo de Referencia</label>
+<div class="grid grid-cols-2 gap-md">
+<label class="relative cursor-pointer">
+<input class="peer sr-only" name="gender" onchange="checkFormState()" type="radio" value="boy"/>
+<div class="flex flex-col items-center justify-center p-xl rounded-2xl bg-surface border-2 border-transparent shadow-sm peer-checked:bg-primary-container peer-checked:border-primary peer-checked:text-on-primary-container transition-all duration-200">
+<div class="w-16 h-16 rounded-full bg-surface-container-low peer-checked:bg-primary flex items-center justify-center mb-md transition-colors duration-200">
+<span class="material-symbols-outlined text-[32px] text-secondary peer-checked:text-on-primary transition-colors duration-200">face</span>
+</div>
+<span class="font-title-md text-title-md text-textPrimary peer-checked:text-on-primary-container">Niño</span>
+</div>
+<div class="absolute top-sm right-sm opacity-0 peer-checked:opacity-100 transition-opacity duration-200 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</label>
+<label class="relative cursor-pointer">
+<input class="peer sr-only" name="gender" onchange="checkFormState()" type="radio" value="girl"/>
+<div class="flex flex-col items-center justify-center p-xl rounded-2xl bg-surface border-2 border-transparent shadow-sm peer-checked:bg-tertiary-container peer-checked:border-tertiary peer-checked:text-on-tertiary-container transition-all duration-200">
+<div class="w-16 h-16 rounded-full bg-surface-container-low peer-checked:bg-tertiary flex items-center justify-center mb-md transition-colors duration-200">
+<span class="material-symbols-outlined text-[32px] text-secondary peer-checked:text-on-tertiary transition-colors duration-200">face_3</span>
+</div>
+<span class="font-title-md text-title-md text-textPrimary peer-checked:text-on-tertiary-container">Niña</span>
+</div>
+<div class="absolute top-sm right-sm opacity-0 peer-checked:opacity-100 transition-opacity duration-200 text-tertiary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</label>
+</div>
+</div>
+<div class="mt-auto pt-xl">
+<button class="w-full h-14 bg-primary text-on-primary font-button text-button rounded-full flex items-center justify-center shadow-md opacity-50 cursor-not-allowed transition-all duration-300" disabled="" id="btn-next">
+      Continuar
+      <span class="material-symbols-outlined ml-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+<script>
+  // Update progress bar
+  const progressBar = document.getElementById('onboarding-progress');
+  if(progressBar) progressBar.style.width = '60%';
+
+  const dobInput = document.getElementById('dob-input');
+  const dobDisplay = document.getElementById('dob-display');
+  const ageDisplay = document.getElementById('age-display');
+  const btnNext = document.getElementById('btn-next');
+  let isDobValid = false;
+
+  function updateDOB(input) {
+    if(!input.value) return;
+    
+    const date = new Date(input.value);
+    const today = new Date();
+    let age = today.getFullYear() - date.getFullYear();
+    const m = today.getMonth() - date.getMonth();
+    
+    if (m < 0 || (m === 0 && today.getDate() < date.getDate())) {
+        age--;
+    }
+
+    const options = { year: 'numeric', month: 'long', day: 'numeric' };
+    dobDisplay.textContent = date.toLocaleDateString('es-ES', options);
+    
+    if(age >= 0) {
+        ageDisplay.textContent = `${age} años`;
+        isDobValid = true;
+    } else {
+        ageDisplay.textContent = "Fecha inválida";
+        isDobValid = false;
+    }
+    
+    checkFormState();
+  }
+
+  function checkFormState() {
+    const genderSelected = document.querySelector('input[name="gender"]:checked');
+    if(isDobValid && genderSelected) {
+        btnNext.disabled = false;
+        btnNext.classList.remove('opacity-50', 'cursor-not-allowed');
+        btnNext.classList.add('hover:bg-primary-fixed-dim', 'active:scale-95');
+    } else {
+        btnNext.disabled = true;
+        btnNext.classList.add('opacity-50', 'cursor-not-allowed');
+        btnNext.classList.remove('hover:bg-primary-fixed-dim', 'active:scale-95');
+    }
+  }
+</script></main></body></html>

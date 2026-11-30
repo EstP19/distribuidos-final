@@ -1,0 +1,79 @@
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"outline":"#707881","tertiary-fixed-dim":"#ffb875","error":"#ba1a1a","tertiary-fixed":"#ffdcc0","on-tertiary-fixed":"#2d1600","background":"#F8FAFC","inverse-surface":"#2d3135","dark-border":"#334155","textMuted":"#64748B","on-secondary":"#ffffff","inverse-primary":"#93ccff","dark-surface":"#1E293B","surface-dim":"#d7dae0","primary-fixed-dim":"#93ccff","surfaceSubtle":"#F1F5F9","on-primary":"#ffffff","on-tertiary-container":"#fffbff","dark-actionPrimary":"#38BDF8","dark-surfaceSubtle":"#0F172A","dark-textMuted":"#94A3B8","inverse-on-surface":"#eef1f7","primary-fixed":"#cce5ff","surface-container-lowest":"#ffffff","on-background":"#181c20","on-tertiary":"#ffffff","secondary":"#50616b","on-primary-fixed":"#001d31","surface-tint":"#006398","secondary-fixed":"#d3e5f1","surface-container":"#ebeef4","surface":"#FFFFFF","surface-variant":"#dfe3e8","surface-container-low":"#f1f4fa","surface-bright":"#f7f9ff","on-error-container":"#93000a","dark-textPrimary":"#F8FAFC","primary-container":"#007bb9","secondary-container":"#d3e5f1","tertiary-container":"#ac6200","outline-variant":"#bfc7d2","on-primary-fixed-variant":"#004b73","on-surface":"#181c20","dark-background":"#090D16","dark-actionSecondary":"#0C4A6E","on-error":"#ffffff","on-secondary-fixed-variant":"#384953","tertiary":"#894d00","primary":"#006194","surface-container-high":"#e5e8ee","border":"#E2E8F0","on-surface-variant":"#3f4850","textSecondary":"#334155","on-secondary-fixed":"#0c1e26","on-secondary-container":"#566771","on-tertiary-fixed-variant":"#6b3b00","surface-container-highest":"#dfe3e8","on-primary-container":"#fdfcff","textPrimary":"#0F172A","dark-textSecondary":"#CBD5E1","error-container":"#ffdad6","secondary-fixed-dim":"#b7c9d5"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"sm":"8px","touch-target-min":"44px","md":"12px","margin-horizontal":"16px","xl":"24px","xs":"4px","xxl":"32px","xxxl":"48px","lg":"16px"},"fontFamily":{"body-md":["Inter"],"button":["Inter"],"body-lg":["Inter"],"title-md":["Plus Jakarta Sans"],"label-sm":["Inter"],"title-lg":["Plus Jakarta Sans"]},"fontSize":{"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"button":["16px",{"lineHeight":"22px","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"22px","fontWeight":"400"}],"title-md":["20px",{"lineHeight":"26px","fontWeight":"600"}],"title-lg":["28px",{"lineHeight":"34px","fontWeight":"700"}],"label-sm":["12px",{"lineHeight":"16px","fontWeight":"500"}]}}}}</script><style>@layer base{body{-webkit-tap-highlight-color:transparent;}.pt-safe{padding-top:env(safe-area-inset-top,0px);}}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-background font-body-md text-textPrimary"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="absolute top-0 left-0 w-full h-1 bg-surface-container-highest"><div class="h-full bg-primary transition-all duration-500" id="onboarding-progress" style="width: 33%;"></div></div><div class="h-16 px-lg flex items-center gap-md"><button class="w-[44px] h-[44px] flex items-center justify-center -ml-2 text-primary" onclick="history.back()"><span class="material-symbols-outlined">arrow_back_ios_new</span></button><h1 class="font-title-md text-title-md text-on-surface">Preferencias De Salud</h1></div></header><main class="relative w-full pt-16 bg-background min-h-screen"><div class="flex flex-col w-full h-full p-lg gap-xl">
+<div class="flex flex-col gap-sm">
+<h2 class="font-title-lg text-title-lg text-on-surface">Detalles Clínicos</h2>
+<p class="font-body-lg text-body-lg text-textMuted">Por favor, indícanos algunos detalles importantes sobre el historial médico.</p>
+</div>
+<div class="flex flex-col gap-xl mt-md">
+<!-- Toggle Switch -->
+<div class="flex items-center justify-between p-lg bg-surface-container rounded-xl">
+<div class="flex flex-col gap-xs">
+<span class="font-title-md text-title-md text-on-surface">¿Nació prematuro?</span>
+<span class="font-body-md text-body-md text-textMuted">Menos de 37 semanas de gestación</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" id="prematureToggle" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Semanas de gestación (Hidden by default) -->
+<div class="flex flex-col gap-sm hidden transition-all duration-300" id="gestationWeeksContainer">
+<label class="font-label-sm text-label-sm text-textSecondary px-xs" for="gestationWeeks">Semanas de gestación al nacer</label>
+<div class="relative">
+<input class="w-full h-[56px] px-lg rounded-xl bg-surface text-on-surface font-body-lg text-body-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-primary focus:bg-surface-bright transition-colors" id="gestationWeeks" max="36" min="20" placeholder="Ej: 34" type="number"/>
+<span class="absolute right-lg top-1/2 -translate-y-1/2 font-body-md text-body-md text-textMuted">semanas</span>
+</div>
+</div>
+<!-- Alergias -->
+<div class="flex flex-col gap-sm mt-md">
+<label class="font-label-sm text-label-sm text-textSecondary px-xs flex justify-between" for="allergies">
+                Alergias conocidas 
+                <span class="text-textMuted">(Opcional)</span>
+</label>
+<textarea class="w-full p-lg rounded-xl bg-surface text-on-surface font-body-lg text-body-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-primary focus:bg-surface-bright transition-colors resize-none" id="allergies" placeholder="Medicamentos, alimentos, ambientales..." rows="4"></textarea>
+</div>
+</div>
+<div class="flex-1"></div>
+<!-- Bottom Actions -->
+<div class="flex flex-col gap-lg mt-xxl pb-xl pt-lg">
+<button class="w-full h-[56px] rounded-xl bg-primary text-on-primary font-button text-button shadow-md active:bg-surface-tint transition-colors flex items-center justify-center gap-sm">
+<span>Continuar</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Update global progress bar if available in shell
+        const progressBar = document.getElementById('onboarding-progress');
+        if (progressBar) {
+            progressBar.style.width = '70%';
+        }
+
+        const toggle = document.getElementById('prematureToggle');
+        const gestationContainer = document.getElementById('gestationWeeksContainer');
+        const gestationInput = document.getElementById('gestationWeeks');
+
+        toggle.addEventListener('change', (e) => {
+            if (e.target.checked) {
+                gestationContainer.classList.remove('hidden');
+                // Small delay to allow display:block to apply before animating opacity if we wanted to
+                setTimeout(() => {
+                    gestationContainer.classList.add('opacity-100');
+                    gestationContainer.classList.remove('opacity-0');
+                    gestationInput.focus();
+                }, 10);
+            } else {
+                gestationContainer.classList.add('hidden');
+                gestationContainer.classList.remove('opacity-100');
+                gestationContainer.classList.add('opacity-0');
+                gestationInput.value = ''; // clear value
+            }
+        });
+    });
+</script></main></body></html>

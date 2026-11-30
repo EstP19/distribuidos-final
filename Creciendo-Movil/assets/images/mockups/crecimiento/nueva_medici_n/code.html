@@ -1,0 +1,91 @@
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "primary-container": "#007bb9", "on-secondary-container": "#566771", "surfaceSubtle": "#F1F5F9", "dark-actionPrimary": "#38BDF8", "secondary-fixed-dim": "#b7c9d5", "dark-border": "#334155", "error-container": "#ffdad6", "surface-container-low": "#f1f4fa", "on-primary-fixed": "#001d31", "inverse-surface": "#2d3135", "on-secondary": "#ffffff", "outline-variant": "#bfc7d2", "on-error": "#ffffff", "dark-background": "#090D16", "dark-actionSecondary": "#0C4A6E", "dark-textPrimary": "#F8FAFC", "surface-container-high": "#e5e8ee", "tertiary": "#894d00", "secondary": "#50616b", "surface-bright": "#f7f9ff", "on-tertiary-fixed-variant": "#6b3b00", "tertiary-fixed": "#ffdcc0", "surface-container-lowest": "#ffffff", "primary-fixed-dim": "#93ccff", "on-primary-fixed-variant": "#004b73", "tertiary-fixed-dim": "#ffb875", "primary": "#006194", "dark-textSecondary": "#CBD5E1", "surface-container-highest": "#dfe3e8", "on-tertiary-fixed": "#2d1600", "dark-textMuted": "#94A3B8", "border": "#E2E8F0", "secondary-container": "#d3e5f1", "on-primary": "#ffffff", "textMuted": "#64748B", "surface-variant": "#dfe3e8", "on-secondary-fixed": "#0c1e26", "background": "#F8FAFC", "surface-dim": "#d7dae0", "on-error-container": "#93000a", "on-tertiary-container": "#fffbff", "inverse-on-surface": "#eef1f7", "inverse-primary": "#93ccff", "surface-tint": "#006398", "on-primary-container": "#fdfcff", "textSecondary": "#334155", "tertiary-container": "#ac6200", "outline": "#707881", "dark-surface": "#1E293B", "on-secondary-fixed-variant": "#384953", "on-tertiary": "#ffffff", "surface-container": "#ebeef4", "on-surface": "#181c20", "on-background": "#181c20", "on-surface-variant": "#3f4850", "primary-fixed": "#cce5ff", "error": "#ba1a1a", "dark-surfaceSubtle": "#0F172A", "surface": "#FFFFFF", "secondary-fixed": "#d3e5f1", "textPrimary": "#0F172A" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "margin-horizontal": "16px", "sm": "8px", "xxl": "32px", "xs": "4px", "md": "12px", "xl": "24px", "lg": "16px", "touch-target-min": "44px", "xxxl": "48px" }, "fontFamily": { "body-lg": ["Inter"], "button": ["Inter"], "label-sm": ["Inter"], "body-md": ["Inter"], "title-md": ["Plus Jakarta Sans"], "title-lg": ["Plus Jakarta Sans"] }, "fontSize": { "body-lg": ["16px", {"lineHeight": "22px", "fontWeight": "400"}], "button": ["16px", {"lineHeight": "22px", "fontWeight": "600"}], "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}], "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}], "title-md": ["20px", {"lineHeight": "26px", "fontWeight": "600"}], "title-lg": ["28px", {"lineHeight": "34px", "fontWeight": "700"}] } } } }</script></head><body class="bg-background text-textPrimary font-body-md"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-lg flex items-center gap-md"><button class="w-11 h-11 flex items-center justify-center text-primary hover:bg-surface-container rounded-full transition-colors" onclick="history.back()"><span class="material-symbols-outlined">arrow_back</span></button><h1 class="font-title-md text-primary truncate">Nueva Medición</h1></div></header><main class="pt-16 min-h-screen bg-background"><div class="flex flex-col w-full h-full p-4 gap-6 bg-surface-container-low min-h-screen">
+<section class="flex flex-col gap-4">
+<label class="text-body-md font-semibold text-textSecondary">Fecha de Medición</label>
+<div class="flex flex-row items-center justify-between p-4 bg-surface rounded-xl shadow-sm cursor-pointer active:scale-[0.98] transition-transform">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">calendar_month</span>
+<span class="text-body-lg text-textPrimary" id="current-date-display">Hoy, 24 Octubre 2023</span>
+</div>
+<span class="material-symbols-outlined text-textMuted">chevron_right</span>
+</div>
+</section>
+<section class="flex flex-col gap-6 p-5 bg-surface rounded-2xl shadow-sm">
+<h2 class="text-title-md text-textPrimary font-semibold border-b border-border pb-3">Datos Biométricos</h2>
+<!-- Peso -->
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-center">
+<label class="text-body-md font-medium text-textSecondary">Peso</label>
+<div class="flex bg-surface-container rounded-lg p-1">
+<button class="px-3 py-1 bg-primary text-on-primary rounded-md text-label-sm font-medium transition-colors">kg</button>
+<button class="px-3 py-1 text-textMuted rounded-md text-label-sm font-medium transition-colors">lb</button>
+</div>
+</div>
+<div class="flex items-center gap-3 bg-surfaceSubtle rounded-xl p-2 px-4 focus-within:ring-2 focus-within:ring-primary/20 transition-all">
+<span class="material-symbols-outlined text-textMuted">scale</span>
+<input class="flex-1 bg-transparent text-title-lg font-bold text-textPrimary focus:outline-none placeholder:text-textMuted" inputmode="decimal" placeholder="0.0" step="0.1" type="number"/>
+</div>
+<p class="text-label-sm text-textMuted ml-1">Rango esperado: 3.2 - 10.5 kg para esta edad</p>
+</div>
+<!-- Talla -->
+<div class="flex flex-col gap-2 pt-2">
+<div class="flex justify-between items-center">
+<label class="text-body-md font-medium text-textSecondary">Talla (Longitud)</label>
+<div class="flex bg-surface-container rounded-lg p-1">
+<button class="px-3 py-1 bg-primary text-on-primary rounded-md text-label-sm font-medium transition-colors">cm</button>
+<button class="px-3 py-1 text-textMuted rounded-md text-label-sm font-medium transition-colors">in</button>
+</div>
+</div>
+<div class="flex items-center gap-3 bg-surfaceSubtle rounded-xl p-2 px-4 focus-within:ring-2 focus-within:ring-primary/20 transition-all">
+<span class="material-symbols-outlined text-textMuted">straighten</span>
+<input class="flex-1 bg-transparent text-title-lg font-bold text-textPrimary focus:outline-none placeholder:text-textMuted" inputmode="decimal" placeholder="0.0" step="0.5" type="number"/>
+</div>
+</div>
+<!-- Perímetro Cefálico -->
+<div class="flex flex-col gap-2 pt-2">
+<div class="flex justify-between items-center">
+<label class="text-body-md font-medium text-textSecondary">Perímetro Cefálico</label>
+<span class="text-label-sm text-primary font-medium bg-primary/10 px-2 py-1 rounded-md">cm</span>
+</div>
+<div class="flex items-center gap-3 bg-surfaceSubtle rounded-xl p-2 px-4 focus-within:ring-2 focus-within:ring-primary/20 transition-all">
+<span class="material-symbols-outlined text-textMuted">face</span>
+<input class="flex-1 bg-transparent text-title-lg font-bold text-textPrimary focus:outline-none placeholder:text-textMuted" inputmode="decimal" placeholder="0.0" step="0.1" type="number"/>
+</div>
+</div>
+</section>
+<section class="flex flex-col gap-3">
+<label class="text-body-md font-semibold text-textSecondary pl-1">Notas de la visita (Opcional)</label>
+<div class="bg-surface rounded-xl p-4 shadow-sm focus-within:ring-2 focus-within:ring-primary/20 transition-all">
+<textarea class="w-full bg-transparent text-body-md text-textPrimary resize-none focus:outline-none placeholder:text-textMuted" placeholder="Añade observaciones sobre la alimentación, hitos del desarrollo o inquietudes..." rows="3"></textarea>
+</div>
+</section>
+<div class="mt-auto pt-6 pb-safe">
+<button class="w-full h-[56px] bg-dark-actionPrimary text-white rounded-full font-button text-[16px] shadow-lg shadow-dark-actionPrimary/30 active:scale-[0.98] transition-transform flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+      Guardar Medición
+    </button>
+</div>
+</div>
+<script>
+  // Simple interaction for unit toggles (visual only for mockup)
+  const toggles = document.querySelectorAll('.bg-surface-container button');
+  toggles.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const parent = e.target.parentElement;
+      Array.from(parent.children).forEach(sibling => {
+        sibling.classList.remove('bg-primary', 'text-on-primary');
+        sibling.classList.add('text-textMuted');
+      });
+      e.target.classList.remove('text-textMuted');
+      e.target.classList.add('bg-primary', 'text-on-primary');
+    });
+  });
+
+  // Set today's date dynamically
+  const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+  const today = new Date().toLocaleDateString('es-ES', dateOptions);
+  const dateDisplay = document.getElementById('current-date-display');
+  if(dateDisplay) {
+      dateDisplay.textContent = today.charAt(0).toUpperCase() + today.slice(1);
+  }
+</script></main></body></html>
